@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apprendre le français en s'amusant avec des jeux pour les niveaux moyen et avancé.">
+  <title>Francet - Apprends le français en jouant</title>
+  <style>
+    :root {
+      --ink: #19343b;
+      --muted: #64766f;
+      --cream: #fffaf1;
+      --paper: #ffffff;
+      --green: #1f7061;
+      --green-dark: #15584b;
+      --yellow: #ffc857;
+      --peach: #f7b267;
+      --mint: #dcebe5;
+      --line: #dfe8e3;
+      --error: #b94b45;
+      --shadow: 0 14px 36px rgba(37, 75, 66, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 82% 18%, rgba(255, 200, 87, .13), transparent 22rem),
+        var(--cream);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50% 50% 50% 12%;
+      background: var(--green);
+      color: white;
+      font-family: Georgia, serif;
+      transform: rotate(-8deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .projector-button {
+      padding: 10px 14px;
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      background: var(--green);
+      color: white;
+      font-weight: 900;
+    }
+    .projector-button:hover,
+    .projector-button[aria-pressed="true"] { background: var(--green-dark); }
+    .nav-links a {
+      text-decoration: none;
+      color: #49615a;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 3px solid white;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #cbded7;
+      box-shadow: 0 3px 12px rgba(29, 67, 58, .12);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    .hero {
+      max-width: 1180px;
+      min-height: 260px;
+      margin: 10px auto 20px;
+      padding: 42px 56px;
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 28px;
+      background: linear-gradient(118deg, #e8f2ed 0%, #f5f8f3 62%, #e1eee7 100%);
+      position: relative;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      right: -55px;
+      bottom: -110px;
+      width: 310px;
+      height: 310px;
+      border: 38px solid rgba(255, 200, 87, .20);
+      border-radius: 50%;
+    }
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 10px;
+      max-width: 620px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    .hero-text {
+      max-width: 570px;
+      margin: 0;
+      color: #5e706a;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    .level-picker {
+      position: relative;
+      z-index: 2;
+      justify-self: end;
+      min-width: 260px;
+      padding: 14px;
+      border: 1px solid rgba(31, 112, 97, .10);
+      border-radius: 18px;
+      background: rgba(255,255,255,.74);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+    }
+    .level-picker span {
+      display: block;
+      margin: 0 4px 9px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .level-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .level-button {
+      min-height: 64px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      color: var(--ink);
+      font-weight: 900;
+    }
+    .level-button small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .level-button.active {
+      border-color: var(--green);
+      background: var(--green);
+      color: white;
+      box-shadow: 0 8px 18px rgba(31,112,97,.20);
+    }
+    .level-button.active small { color: #dbece6; }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 22px 24px 60px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 32px 0 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+    }
+    .section-head p { margin: 5px 0 0; color: var(--muted); }
+    .progress-summary {
+      min-width: 210px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .progress-track {
+      width: 210px;
+      height: 8px;
+      margin: 8px 0 0 auto;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #dde7e2;
+    }
+    .progress-bar {
+      width: 35%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--yellow);
+      transition: width .35s ease;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .game-card {
+      min-height: 185px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(37,75,66,.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .game-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      float: right;
+      border-radius: 15px;
+      background: #edf4ef;
+      font-size: 23px;
+    }
+    .game-card:nth-child(2) .game-icon { background: #fff1cf; }
+    .game-card:nth-child(3) .game-icon { background: #fbe5d6; }
+    .game-card h3 {
+      margin: 2px 0 8px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -.035em;
+    }
+    .game-card p {
+      max-width: 260px;
+      min-height: 44px;
+      margin: 0 0 17px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .play-button {
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      padding: 0;
+      font-weight: 900;
+    }
+    .play-button:hover { text-decoration: underline; }
+
+    .competition-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .competition-card {
+      display: grid;
+      grid-template-columns: 1fr 124px;
+      align-items: center;
+      gap: 14px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 8px 24px rgba(37,75,66,.06);
+    }
+    .competition-card h3 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -.035em;
+    }
+    .competition-card p { margin: 0 0 13px; color: var(--muted); font-size: 14px; }
+    .wheel-button {
+      padding: 10px 13px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      font-weight: 900;
+    }
+    .wheel-button:hover { background: var(--green-dark); }
+    .wheel-button:disabled { opacity: .6; cursor: wait; }
+    .wheel {
+      position: relative;
+      width: 116px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 5px solid white;
+      border-radius: 50%;
+      background: conic-gradient(#ffc857 0 16.666%, #f7b267 16.666% 33.333%, #9ac9b5 33.333% 50%, #b7c8f2 50% 66.666%, #f2a7a1 66.666% 83.333%, #93c9d5 83.333% 100%);
+      box-shadow: 0 4px 14px rgba(25,52,59,.18);
+      transition: transform 1.1s cubic-bezier(.15,.7,.15,1);
+    }
+    .wheel:before {
+      content: "F";
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-weight: 900;
+    }
+    .wheel:after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: calc(50% - 8px);
+      border-right: 8px solid transparent;
+      border-bottom: 15px solid var(--green-dark);
+      border-left: 8px solid transparent;
+    }
+    .duel-arena {
+      display: none;
+      margin-top: 16px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+    .duel-arena.visible { display: block; }
+    .duel-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-weight: 900;
+    }
+    .duel-question { margin: 10px 0 16px; font-size: 22px; font-weight: 900; }
+    .duel-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .duel-feedback { min-height: 24px; margin: 12px 0; color: var(--green); font-weight: 900; }
+    .duel-feedback[data-state="wrong"] { color: var(--error); }
+
+    .activity {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 18px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(37,75,66,.06);
+    }
+    .quiz-panel { min-height: 390px; padding: 28px; }
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+    .difficulty {
+      padding: 7px 11px;
+      border-radius: 99px;
+      background: #edf4ef;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .score { color: var(--muted); font-size: 13px; font-weight: 800; }
+    .question {
+      max-width: 680px;
+      margin: 0 0 22px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -.035em;
+    }
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+    .answer {
+      min-height: 58px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfdfb;
+      color: var(--ink);
+      text-align: left;
+      font-weight: 800;
+      transition: .15s ease;
+    }
+    .answer:hover:not(:disabled) { border-color: var(--green); background: #f3f8f5; }
+    .answer.correct { border-color: var(--green); background: #dff1e8; color: var(--green-dark); }
+    .answer.wrong { border-color: #c8736d; background: #fdecea; color: var(--error); }
+    .answer:disabled { cursor: default; }
+    .feedback {
+      min-height: 24px;
+      margin: 16px 0 8px;
+      color: var(--green);
+      font-weight: 900;
+    }
+    .next-button {
+      display: none;
+      margin-left: auto;
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: white;
+      font-weight: 900;
+    }
+    .next-button.visible { display: block; }
+
+    .side-panel { overflow: hidden; }
+    .side-panel h3 {
+      margin: 0;
+      padding: 22px 22px 13px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+    .challenge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      border-top: 1px solid #edf1ee;
+    }
+    .challenge-icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #edf4ef;
+    }
+    .challenge strong { display: block; font-size: 14px; }
+    .challenge small { color: var(--muted); }
+
+    .daily {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 18px;
+    }
+    .tip {
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: #fff1cf;
+    }
+    .tip strong { display: block; margin-bottom: 5px; color: #76591e; }
+    .streak {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: 18px;
+      background: var(--green);
+      color: white;
+    }
+    .streak-number { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 38px; font-weight: 900; letter-spacing: -.04em; }
+    .streak span { display: block; font-size: 12px; opacity: .82; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 25px; }
+      .level-picker { justify-self: start; width: 100%; }
+      .game-grid { grid-template-columns: 1fr 1fr; }
+      .activity { grid-template-columns: 1fr; }
+      .competition-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .nav { height: 68px; }
+      .nav-links a { display: none; }
+      .hero { margin: 0 12px 10px; padding: 32px 24px; border-radius: 20px; }
+      h1 { font-size: 38px; }
+      main { padding: 10px 12px 40px; }
+      .section-head { align-items: flex-start; }
+      .progress-summary { display: none; }
+      .game-grid { grid-template-columns: 1fr; }
+      .answers { grid-template-columns: 1fr; }
+      .daily { grid-template-columns: 1fr; }
+      .streak { min-height: 120px; }
+      .competition-card { grid-template-columns: 1fr 94px; padding: 17px; }
+      .wheel { width: 88px; }
+      .duel-answers { grid-template-columns: 1fr; }
+    }
+    body.projector-mode {
+      background: #f7faf8;
+    }
+    body.projector-mode .nav {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      max-width: none;
+      padding-right: max(24px, calc((100% - 1180px) / 2));
+      padding-left: max(24px, calc((100% - 1180px) / 2));
+      background: white;
+      box-shadow: 0 4px 18px rgba(25,52,59,.10);
+    }
+    body.projector-mode .nav-links a,
+    body.projector-mode .profile,
+    body.projector-mode .hero,
+    body.projector-mode #jeux,
+    body.projector-mode main > .section-head,
+    body.projector-mode .activity,
+    body.projector-mode .daily,
+    body.projector-mode .activity > .side-panel { display: none; }
+    body.projector-mode main { max-width: 1400px; }
+    body.projector-mode .section-head h2 { font-size: clamp(30px, 4vw, 48px); }
+    body.projector-mode .activity { grid-template-columns: 1fr; }
+    body.projector-mode .quiz-panel { min-height: 55vh; padding: clamp(28px, 6vw, 70px); }
+    body.projector-mode .question { max-width: 1000px; font-size: clamp(32px, 5vw, 64px); }
+    body.projector-mode .answer { min-height: 76px; font-size: clamp(18px, 2vw, 26px); }
+    body.projector-mode .competition-card { padding: 30px; }
+    body.projector-mode .competition-card h3 { font-size: 28px; }
+    body.projector-mode .duel-question { font-size: clamp(26px, 3vw, 40px); }
+    body.projector-mode .duel-answers .answer { min-height: 75px; font-size: clamp(18px, 2vw, 26px); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#accueil" aria-label="Francet - accueil">
+      <span class="brand-mark">F</span> Francet
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#jeux">Mes jeux</a>
+      <a href="#progression">Progression</a>
+      <button class="projector-button" id="projectorButton" type="button" aria-pressed="false">📽️ Mode projecteur</button>
+      <button class="profile" type="button" aria-label="Profil utilisateur">
+        <span class="avatar" aria-hidden="true"><img src="prof-abdou.jpeg" alt=""></span>
+        <span>Abdou</span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero" id="accueil">
+    <div>
+      <p class="eyebrow">Bonjour Abdou</p>
+      <h1>Prête pour une nouvelle aventure&nbsp;?</h1>
+      <p class="hero-text">Rejoins une session de français ludique et fais grandir ton vocabulaire, ta grammaire et ta culture littéraire.</p>
+    </div>
+    <div class="level-picker" aria-label="Choisir son niveau">
+      <span>Je choisis mon niveau</span>
+      <div class="level-buttons">
+        <button class="level-button active" type="button" data-level="moyen">Moyen <small>B1 - B2</small></button>
+        <button class="level-button" type="button" data-level="avance">Avancé <small>C1 - C2</small></button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="jeux">
+      <div class="section-head">
+        <div>
+          <h2>À toi de jouer</h2>
+          <p>Choisis un défi du jour</p>
+        </div>
+        <div class="progress-summary" id="progression">
+          <span id="progressLabel">Progression : 35%</span>
+          <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+      </div>
+
+      <div class="game-grid">
+        <article class="game-card">
+          <span class="game-icon" aria-hidden="true">🎯</span>
+          <h3>Mot juste</h3>
+          <p>Teste ton vocabulaire et trouve le mot qui convient.</p>
+          <button class="play-button" type="button" data-game="vocabulaire">Commencer →</button>
+        </article>
+        <article class="game-card">
+          <span class="game-icon" aria-hidden="true">🧩</span>
+          <h3>L'intrus malin</h3>
+          <p>Repère l'expression qui ne colle pas au reste.</p>
+          <button class="play-button" type="button" data-game="intrus">Commencer →</button>
+        </article>
+        <article class="game-card">
+          <span class="game-icon" aria-hidden="true">⏳</span>
+          <h3>Temps & accords</h3>
+          <p>Maîtrise les subtilités des temps et des accords.</p>
+          <button class="play-button" type="button" data-game="grammaire">Commencer →</button>
+        </article>
+        <article class="game-card">
+          <span class="game-icon" aria-hidden="true">🔄</span>
+          <h3>Synonymes express</h3>
+          <p>Associe vite les mots ayant un sens proche.</p>
+          <button class="play-button" type="button" data-game="synonymes">Commencer →</button>
+        </article>
+        <article class="game-card">
+          <span class="game-icon" aria-hidden="true">💬</span>
+          <h3>Expressions françaises</h3>
+          <p>Découvre le sens des expressions imagées.</p>
+          <button class="play-button" type="button" data-game="expressions">Commencer →</button>
+        </article>
+        <article class="game-card">
+          <span class="game-icon" aria-hidden="true">📖</span>
+          <h3>Culture littéraire</h3>
+          <p>Reconnais les auteurs, les œuvres et les mouvements.</p>
+          <button class="play-button" type="button" data-game="litterature">Commencer →</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="duels">
+      <div class="section-head">
+        <div>
+          <h2>Défis compétitifs</h2>
+          <p>Tournez la roue, répondez et marquez des points ensemble !</p>
+        </div>
+      </div>
+      <div class="competition-grid">
+        <article class="competition-card">
+          <div>
+            <h3>⚔️ Duel de français</h3>
+            <p>Deux joueurs, chacun son tour. Le premier à 5 points gagne.</p>
+            <button class="wheel-button" type="button" data-competition="duel">Lancer la roue</button>
+          </div>
+          <div class="wheel" id="wheel-duel" aria-hidden="true"></div>
+        </article>
+        <article class="competition-card">
+          <div>
+            <h3>🏆 Défi des équipes</h3>
+            <p>Jouez en équipe et cumulez 3 points pour remporter la manche.</p>
+            <button class="wheel-button" type="button" data-competition="equipes">Lancer la roue</button>
+          </div>
+          <div class="wheel" id="wheel-equipes" aria-hidden="true"></div>
+        </article>
+      </div>
+      <div class="duel-arena" id="duelArena" aria-live="polite">
+        <div class="duel-status">
+          <span id="duelModeLabel">Duel de français</span>
+          <span id="duelTurnLabel">Joueur 1 à toi !</span>
+          <span id="duelScoreLabel">Joueur 1 : 0 · Joueur 2 : 0</span>
+        </div>
+        <p class="difficulty" id="duelCategory">Vocabulaire</p>
+        <h3 class="duel-question" id="duelQuestion"></h3>
+        <div class="duel-answers" id="duelAnswers"></div>
+        <p class="duel-feedback" id="duelFeedback"></p>
+        <button class="wheel-button" id="nextDuelTurn" type="button" hidden>Tour suivant : lancer la roue</button>
+      </div>
+    </section>
+
+    <section class="section-head">
+      <div>
+        <h2>L'entraînement du jour</h2>
+        <p id="trainingSubtitle">Niveau moyen · 5 questions</p>
+      </div>
+    </section>
+
+    <div class="activity">
+      <article class="panel quiz-panel" aria-live="polite">
+        <div class="quiz-top">
+          <span class="difficulty" id="difficultyLabel">Niveau moyen</span>
+          <span class="score" id="scoreLabel">Question 1 / 5 · 0 point</span>
+        </div>
+        <h3 class="question" id="question">Quel mot complète naturellement la phrase&nbsp;?</h3>
+        <div class="answers" id="answers"></div>
+        <p class="feedback" id="feedback"></p>
+        <button class="next-button" id="nextButton" type="button">Question suivante</button>
+      </article>
+
+      <aside class="panel side-panel">
+        <h3>Prochains défis</h3>
+        <div class="challenge">
+          <span class="challenge-icon">📚</span>
+          <div><strong>Vocabulaire express</strong><small>10 mots à retrouver</small></div>
+        </div>
+        <div class="challenge">
+          <span class="challenge-icon">✍️</span>
+          <div><strong>Accords difficiles</strong><small>Règles avancées</small></div>
+        </div>
+        <div class="challenge">
+          <span class="challenge-icon">🎭</span>
+          <div><strong>Culture littéraire</strong><small>5 auteurs célèbres</small></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="daily">
+      <div class="tip"><strong>Conseil du jour</strong>Lis une phrase à voix haute : elle révèle souvent les accords et les liaisons à vérifier.</div>
+      <div class="streak"><div class="streak-number">🔥 4</div><div>jours d'affilée<span>Continue comme ça !</span></div></div>
+    </div>
+  </main>
+
+  <script>
+    const questions = {
+      moyen: {
+        vocabulaire: [
+          { q: "« Cette solution est parfaitement ___. »", answers: ["pertinente", "pertinent", "pertinence", "pertinemment"], correct: 0, tip: "« Solution » est un nom féminin : l'adjectif prend donc la terminaison -e." },
+          { q: "Quel mot signifie « rendre quelque chose plus fort » ?", answers: ["Atténuer", "Renforcer", "Éviter", "Supposer"], correct: 1, tip: "Renforcer signifie augmenter la force ou l'intensité." },
+          { q: "Choisis le synonyme de « néanmoins ».", answers: ["Pourtant", "Puisque", "Afin que", "Autant"], correct: 0, tip: "Néanmoins introduit une opposition, comme pourtant." }
+        ],
+        intrus: [
+          { q: "Quel mot est l'intrus ?", answers: ["Émerveillé", "Ébloui", "Stupéfait", "Contrarié"], correct: 3, tip: "Les trois premières expressions évoquent l'admiration ; contrarié exprime le mécontentement." },
+          { q: "Quelle expression n'évoque pas le travail ?", answers: ["Faire carrière", "Prendre son poste", "Briser la glace", "Assurer ses missions"], correct: 2, tip: "« Briser la glace » signifie commencer une conversation." }
+        ],
+        grammaire: [
+          { q: "Complète : « Si tu venais, nous ___ ensemble. »", answers: ["partirons", "partirions", "sommes partis", "partons"], correct: 1, tip: "Après une hypothèse à l'imparfait, on emploie souvent le conditionnel présent." },
+          { q: "Quelle phrase est correcte ?", answers: ["Elle s'est lavée les mains.", "Elle s'est lavé les mains.", "Elle se sont lavé les mains.", "Elle se lave les main."], correct: 1, tip: "Dans « se laver les mains », l'objet direct est « les mains », placé après le verbe : « lavé » reste invariable." }
+        ],
+        synonymes: [
+          { q: "Quel mot est le synonyme de « rapide » ?", answers: ["Prompt", "Dense", "Lointain", "Rare"], correct: 0, tip: "Prompt signifie qui se fait rapidement." },
+          { q: "Quel mot est le synonyme de « paisible » ?", answers: ["Bruyant", "Tranquille", "Troublé", "Fragile"], correct: 1, tip: "Paisible et tranquille expriment le calme." },
+          { q: "Quel mot peut remplacer « essentiel » ?", answers: ["Secondaire", "Capital", "Superficiel", "Ordinaire"], correct: 1, tip: "Capital signifie extrêmement important." }
+        ],
+        expressions: [
+          { q: "Que signifie « avoir le cœur sur la main » ?", answers: ["Être généreux", "Être triste", "Avoir peur", "Être malade"], correct: 0, tip: "Cette expression décrit une personne naturellement généreuse." },
+          { q: "Que signifie « prendre son courage à deux mains » ?", answers: ["Se préparer à une difficulté", "Attraper deux objets", "Partir précipitamment", "Refuser une demande"], correct: 0, tip: "Il faut rassembler son courage pour affronter une situation." },
+          { q: "Que signifie « vendre la mèche » ?", answers: ["Révéler un secret", "Allumer une lampe", "Gagner beaucoup d'argent", "Se tromper"], correct: 0, tip: "Vendre la mèche signifie dévoiler une information cachée." }
+        ],
+        litterature: [
+          { q: "Qui a écrit « Le Petit Prince » ?", answers: ["Victor Hugo", "Antoine de Saint-Exupéry", "Albert Camus", "Charles Baudelaire"], correct: 1, tip: "Antoine de Saint-Exupéry publie « Le Petit Prince » en 1943." },
+          { q: "À quel mouvement appartient Victor Hugo ?", answers: ["Le romantisme", "Le surréalisme", "Le naturalisme", "Le réalisme"], correct: 0, tip: "Victor Hugo est une figure majeure du romantisme français." },
+          { q: "Qui écrit les fables mettant en scène des animaux ?", answers: ["Molière", "Jean de La Fontaine", "Marcel Proust", "Voltaire"], correct: 1, tip: "Jean de La Fontaine est célèbre pour ses « Fables »." }
+        ]
+      },
+      avance: {
+        vocabulaire: [
+          { q: "« Son argumentaire était ___. »", answers: ["fallacieux", "falot", "facétieux", "fastidieux"], correct: 0, tip: "Fallacieux signifie trompeur ou fondé sur un raisonnement erroné." },
+          { q: "Quel mot a le sens le plus proche de « réticent » ?", answers: ["Hésitant", "Généreux", "Déterminé", "Indifférent"], correct: 0, tip: "Réticent décrit quelqu'un qui hésite à agir ou à exprimer clairement sa pensée." },
+          { q: "Choisis le mot qui convient : « une mesure ___ ». ", answers: ["opportune", "oportuniste", "opportunisme", "opportunité"], correct: 0, tip: "Opportune qualifie une mesure prise au moment favorable." }
+        ],
+        intrus: [
+          { q: "Quel mot rompt la série ?", answers: ["Ténu", "Minuscule", "Infime", "Prolixe"], correct: 3, tip: "Prolixe signifie long et bavard ; les autres mots décrivent la petite taille." },
+          { q: "Quel terme ne désigne pas une opposition ?", answers: ["Antinomie", "Conflit", "Dichotomie", "Similitude"], correct: 3, tip: "Similitude indique une ressemblance, pas une opposition." }
+        ],
+        grammaire: [
+          { q: "Quelle phrase emploie le subjonctif correctement ?", answers: ["Je pense qu'il vienne.", "Je doute qu'il vient.", "Je doute qu'il vienne.", "Il faut qu'il est là."], correct: 2, tip: "Après « douter que », on emploie généralement le subjonctif présent." },
+          { q: "Choisis la construction correcte.", answers: ["Les livres que j'ai envoyé.", "Les livres que j'ai envoyés.", "Les livres qu'il ait envoyés.", "Les livres que j'ai les envoyer."], correct: 1, tip: "Avec « avoir », le participe passé s'accorde avec le COD placé avant : « que » représente « les livres »." }
+        ],
+        synonymes: [
+          { q: "Quel synonyme convient pour « préconiser » ?", answers: ["Conseiller", "Condamner", "Masquer", "Suspendre"], correct: 0, tip: "Préconiser signifie recommander vivement une conduite." },
+          { q: "Quel mot est le plus proche de « velléitaire » ?", answers: ["Hésitant", "Méthodique", "Ambitieux", "Audacieux"], correct: 0, tip: "Velléitaire désigne une personne qui souhaite agir sans passer vraiment à l'action." },
+          { q: "Quel mot peut remplacer « péremptoire » ?", answers: ["Irrecevable", "Catégorique", "Hypothétique", "Équivoque"], correct: 1, tip: "Une affirmation péremptoire est catégorique et difficilement contestable." }
+        ],
+        expressions: [
+          { q: "Que signifie « être au bout du rouleau » ?", answers: ["Être épuisé", "Être riche", "Finir un travail", "Être en vacances"], correct: 0, tip: "L'expression décrit un état d'épuisement physique ou moral." },
+          { q: "Que signifie « mettre les pieds dans le plat » ?", answers: ["Aborder maladroitement un sujet sensible", "Servir un repas", "Faire une bêtise sportive", "Quitter une réunion"], correct: 0, tip: "Mettre les pieds dans le plat signifie aborder un sujet délicat sans tact." },
+          { q: "Que signifie « avoir un grain » ?", answers: ["Être légèrement fou", "Manquer de nourriture", "Avoir mauvaise mémoire", "Être très généreux"], correct: 0, tip: "Dans le registre familier, avoir un grain signifie avoir quelques idées étranges." }
+        ],
+        litterature: [
+          { q: "Quel auteur a écrit « À la recherche du temps perdu » ?", answers: ["Gustave Flaubert", "Marcel Proust", "Stendhal", "Honoré de Balzac"], correct: 1, tip: "Marcel Proust publie son roman majeur en plusieurs volumes." },
+          { q: "Quel courant défend une représentation objective de la société ?", answers: ["Le romantisme", "Le réalisme", "Le symbolisme", "Le platonisme"], correct: 1, tip: "Le réalisme cherche à représenter fidèlement la société." },
+          { q: "Qui est l'auteur de « Les Fleurs du mal » ?", answers: ["Arthur Rimbaud", "Charles Baudelaire", "Paul Verlaine", "Alfred de Musset"], correct: 1, tip: "« Les Fleurs du mal » est le recueil majeur de Charles Baudelaire." }
+        ]
+      }
+    };
+
+    let level = "moyen";
+    let game = "vocabulaire";
+    let index = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const feedbackEl = document.getElementById("feedback");
+    const nextEl = document.getElementById("nextButton");
+    const scoreEl = document.getElementById("scoreLabel");
+    const difficultyEl = document.getElementById("difficultyLabel");
+    const subtitleEl = document.getElementById("trainingSubtitle");
+    const progressBar = document.getElementById("progressBar");
+    const progressLabel = document.getElementById("progressLabel");
+    const projectorButton = document.getElementById("projectorButton");
+    const duelArena = document.getElementById("duelArena");
+    const duelModeLabel = document.getElementById("duelModeLabel");
+    const duelTurnLabel = document.getElementById("duelTurnLabel");
+    const duelScoreLabel = document.getElementById("duelScoreLabel");
+    const duelCategory = document.getElementById("duelCategory");
+    const duelQuestion = document.getElementById("duelQuestion");
+    const duelAnswers = document.getElementById("duelAnswers");
+    const duelFeedback = document.getElementById("duelFeedback");
+    const nextDuelTurn = document.getElementById("nextDuelTurn");
+    const categoryLabels = {
+      vocabulaire: "Vocabulaire",
+      intrus: "Intrus malin",
+      grammaire: "Temps & accords",
+      synonymes: "Synonymes",
+      expressions: "Expressions françaises",
+      litterature: "Culture littéraire"
+    };
+    const wheelAngles = { duel: 0, equipes: 0 };
+    let competitionMode = null;
+    let competitionScores = [0, 0];
+    let competitionPlayer = 0;
+    let competitionFinished = false;
+    let competitionAnswered = false;
+    let competitionSpinInProgress = false;
+    let activeCompetitionQuestion = null;
+
+    function currentSet() { return questions[level][game]; }
+
+    function render() {
+      const set = currentSet();
+      const item = set[index];
+      answered = false;
+      questionEl.textContent = item.q;
+      feedbackEl.textContent = "";
+      nextEl.className = "next-button";
+      answersEl.replaceChildren();
+
+      item.answers.forEach((answer, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.textContent = answer;
+        button.addEventListener("click", () => check(i));
+        answersEl.append(button);
+      });
+
+      const levelName = level === "moyen" ? "moyen" : "avancé";
+      const scoreWord = score === 1 ? "point" : "points";
+      scoreEl.textContent = `Question ${index + 1} / ${set.length} · ${score} ${scoreWord}`;
+      difficultyEl.textContent = `Niveau ${levelName}`;
+      subtitleEl.textContent = `Niveau ${levelName} · ${set.length} questions`;
+    }
+
+    function check(choice) {
+      if (answered) return;
+      answered = true;
+      const set = currentSet();
+      const item = set[index];
+      const buttons = [...answersEl.querySelectorAll(".answer")];
+
+      buttons.forEach((button, i) => {
+        button.disabled = true;
+        if (i === item.correct) button.classList.add("correct");
+        if (i === choice && i !== item.correct) button.classList.add("wrong");
+      });
+
+      if (choice === item.correct) {
+        score++;
+        feedbackEl.textContent = "Bravo ! " + item.tip;
+      } else {
+        feedbackEl.textContent = "Bonne piste à retenir : " + item.tip;
+      }
+
+      scoreEl.textContent = `Question ${index + 1} / ${set.length} · ${score} ${score === 1 ? "point" : "points"}`;
+      nextEl.className = "next-button visible";
+      nextEl.textContent = index === set.length - 1 ? "Recommencer" : "Question suivante";
+
+      const progress = 35 + (score * 10);
+      progressBar.style.width = Math.min(progress, 100) + "%";
+      progressLabel.textContent = "Progression : " + Math.min(progress, 100) + "%";
+    }
+
+    nextEl.addEventListener("click", () => {
+      const set = currentSet();
+      if (index === set.length - 1) {
+        index = 0;
+        score = 0;
+      } else {
+        index++;
+      }
+      render();
+    });
+
+    document.querySelectorAll(".level-button").forEach(button => {
+      button.addEventListener("click", () => {
+        level = button.dataset.level;
+        index = 0;
+        score = 0;
+        document.querySelectorAll(".level-button").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        render();
+      });
+    });
+
+    document.querySelectorAll(".play-button").forEach(button => {
+      button.addEventListener("click", () => {
+        game = button.dataset.game;
+        index = 0;
+        score = 0;
+        render();
+        document.querySelector(".activity").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    projectorButton.addEventListener("click", () => {
+      const active = document.body.classList.toggle("projector-mode");
+      projectorButton.setAttribute("aria-pressed", String(active));
+      projectorButton.textContent = active ? "✕ Quitter le projecteur" : "📽️ Mode projecteur";
+    });
+
+    function updateCompetitionScore() {
+      const names = competitionMode === "equipes"
+        ? ["Équipe A", "Équipe B"]
+        : ["Joueur 1", "Joueur 2"];
+      duelScoreLabel.textContent = `${names[0]} : ${competitionScores[0]} · ${names[1]} : ${competitionScores[1]}`;
+      duelTurnLabel.textContent = `${names[competitionPlayer]} à toi !`;
+    }
+
+    function spinCompetitionWheel(mode) {
+      const wheel = document.getElementById(`wheel-${mode}`);
+      const button = document.querySelector(`[data-competition="${mode}"]`);
+      if (competitionSpinInProgress) return;
+
+      if (competitionMode !== mode || competitionFinished) {
+        competitionMode = mode;
+        competitionScores = [0, 0];
+        competitionPlayer = 0;
+        competitionFinished = false;
+      }
+
+      const categories = Object.keys(questions[level]);
+      const categoryIndex = Math.floor(Math.random() * categories.length);
+      const category = categories[categoryIndex];
+      const centerAngle = categoryIndex * (360 / categories.length) + (180 / categories.length);
+      const spinBy = 1080 + ((360 - centerAngle) % 360);
+      wheelAngles[mode] += spinBy;
+      wheel.style.transform = `rotate(${wheelAngles[mode]}deg)`;
+      competitionSpinInProgress = true;
+      button.disabled = true;
+      button.textContent = "La roue tourne…";
+      duelArena.classList.add("visible");
+      duelModeLabel.textContent = mode === "equipes" ? "Défi des équipes · première équipe à 3 points" : "Duel de français · premier joueur à 5 points";
+      duelCategory.textContent = "La roue choisit une catégorie…";
+      duelQuestion.textContent = "";
+      duelAnswers.replaceChildren();
+      duelFeedback.textContent = "";
+      duelFeedback.removeAttribute("data-state");
+      nextDuelTurn.hidden = true;
+
+      window.setTimeout(() => {
+        const set = questions[level][category];
+        activeCompetitionQuestion = set[Math.floor(Math.random() * set.length)];
+        competitionAnswered = false;
+        duelCategory.textContent = categoryLabels[category];
+        duelQuestion.textContent = activeCompetitionQuestion.q;
+        activeCompetitionQuestion.answers.forEach((answer, answerIndex) => {
+          const answerButton = document.createElement("button");
+          answerButton.type = "button";
+          answerButton.className = "answer";
+          answerButton.textContent = answer;
+          answerButton.addEventListener("click", () => answerCompetitionQuestion(answerIndex));
+          duelAnswers.append(answerButton);
+        });
+        updateCompetitionScore();
+        button.disabled = false;
+        button.textContent = "Relancer la roue";
+        competitionSpinInProgress = false;
+      }, 1150);
+    }
+
+    function answerCompetitionQuestion(choice) {
+      if (competitionAnswered || competitionFinished || !activeCompetitionQuestion) return;
+      competitionAnswered = true;
+      const names = competitionMode === "equipes"
+        ? ["Équipe A", "Équipe B"]
+        : ["Joueur 1", "Joueur 2"];
+      const buttons = [...duelAnswers.querySelectorAll(".answer")];
+      buttons.forEach((button, answerIndex) => {
+        button.disabled = true;
+        if (answerIndex === activeCompetitionQuestion.correct) button.classList.add("correct");
+        if (answerIndex === choice && answerIndex !== activeCompetitionQuestion.correct) button.classList.add("wrong");
+      });
+
+      if (choice === activeCompetitionQuestion.correct) {
+        competitionScores[competitionPlayer]++;
+        duelFeedback.textContent = `Bonne réponse, ${names[competitionPlayer]} ! ${activeCompetitionQuestion.tip}`;
+        duelFeedback.removeAttribute("data-state");
+      } else {
+        duelFeedback.textContent = `Pas cette fois ! ${activeCompetitionQuestion.tip}`;
+        duelFeedback.dataset.state = "wrong";
+      }
+
+      const target = competitionMode === "equipes" ? 3 : 5;
+      if (competitionScores[competitionPlayer] >= target) {
+        competitionFinished = true;
+        nextDuelTurn.textContent = "Rejouer";
+        updateCompetitionScore();
+        duelTurnLabel.textContent = `${names[competitionPlayer]} remporte la partie !`;
+      } else {
+        competitionPlayer = 1 - competitionPlayer;
+        nextDuelTurn.textContent = competitionMode === "equipes"
+          ? `Tour de ${names[competitionPlayer]} : lancer la roue`
+          : `Au tour de ${names[competitionPlayer]} : relancer la roue`;
+        updateCompetitionScore();
+      }
+      nextDuelTurn.hidden = false;
+    }
+
+    document.querySelectorAll("[data-competition]").forEach(button => {
+      button.addEventListener("click", () => spinCompetitionWheel(button.dataset.competition));
+    });
+
+    nextDuelTurn.addEventListener("click", () => {
+      if (competitionFinished) {
+        competitionScores = [0, 0];
+        competitionPlayer = 0;
+        competitionFinished = false;
+        updateCompetitionScore();
+      }
+      spinCompetitionWheel(competitionMode);
+    });
+
+    render();
+  </script>
+</body>
+</html>
